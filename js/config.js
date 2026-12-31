@@ -3,8 +3,8 @@ window.Honcho = window.Honcho || {};
 
 window.Honcho.Config = {
   VERSION: '1.0.0',
-  CACHE_BUST: '20261231v100',
-  PUBLIC_URL: 'https://mor826.github.io/daijokan-rice-panic/',
+  CACHE_BUST: '20261231v101',
+  PUBLIC_URL: 'https://mor826.github.io/honcho_komesoudou/',
   MAX_TURNS: 12,
   BASE_AP: 2,
   MAX_FUNDS: 6,
