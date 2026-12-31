@@ -1,0 +1,602 @@
+/* 『本朝米騒動 ── 太政官・主計寮非常大福帳』和紙×冠位濃紺×朱印モバイルファーストCSS（v0.5.0） */
+:root {
+  --bg-washi: #f5efe0;
+  --bg-card: #fbf8f0;
+  --bg-sub: #ebe2cc;
+  --ink-main: #1f2421;
+  --ink-muted: #59554b;
+  --navy-kan: #1b2d42;
+  --navy-light: #2d4766;
+  --vermilion: #b52f24;
+  --vermilion-bg: #fdf0ee;
+  --gold-ochre: #8a6321;
+  --gold-bg: #faf3e0;
+  --green-safe: #256844;
+  --green-bg: #eaf5ee;
+  --border-line: #d4c7aa;
+  --shadow-soft: 0 2px 8px rgba(31, 36, 33, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 0 66px;
+  background-color: var(--bg-washi);
+  background-image: radial-gradient(rgba(138, 99, 33, 0.06) 1px, transparent 0);
+  background-size: 18px 18px;
+  color: var(--ink-main);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "BIZ UDPMincho", "Hiragino Kaku Gothic ProN", serif;
+  line-height: 1.55;
+}
+
+button, label {
+  font-family: "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic", sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hidden { display: none !important; }
+.app-shell { max-width: 1180px; margin: 0 auto; }
+.portrait-svg { display: block; flex-shrink: 0; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.22); }
+
+/* 最上段ヘッダ */
+.top-bar {
+  background: var(--navy-kan);
+  color: #f8f4ea;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 3px solid var(--gold-ochre);
+}
+.brand-block { display: flex; align-items: center; gap: 8px; }
+.seal-mark {
+  background: var(--vermilion);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 3px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+.brand-titles h1 { margin: 0; font-size: 1.05rem; letter-spacing: 0.06em; line-height: 1.2; }
+.turn-sub { font-size: 0.75rem; color: #dfd5be; font-family: "BIZ UDPGothic", sans-serif; }
+.top-actions { display: flex; align-items: center; gap: 5px; }
+.icon-btn, .text-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f8f4ea;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 0.76rem;
+}
+.icon-btn:hover, .text-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+/* 上部固定コンパクト2段HUD */
+.hud-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(245, 239, 224, 0.97);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid var(--border-line);
+  padding: 6px 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+.hud-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.metric-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: 5px;
+  padding: 4px 5px;
+  text-align: center;
+  font-family: "BIZ UDPGothic", sans-serif;
+}
+.metric-card.warn-card { border-color: #d4821c; background: #fff8eb; }
+.metric-card.crit-card { border-color: var(--vermilion); background: var(--vermilion-bg); }
+.m-label { font-size: 0.67rem; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-val { font-size: 1.0rem; font-weight: 700; color: var(--navy-kan); line-height: 1.22; }
+.m-val small { font-size: 0.64rem; font-weight: 400; margin-left: 1px; }
+.m-sub { font-size: 0.63rem; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.hud-aux {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--border-line);
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.75rem;
+}
+.wooden-tags-wrap { display: flex; align-items: center; gap: 4px; }
+.wood-tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid #8c6626;
+  background: linear-gradient(180deg, #eed6a1, #dcb772);
+  color: #2b1d07;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.wood-tag.used { background: #dcd6c8; color: #857e70; border-color: #b8b09f; box-shadow: none; transform: rotateX(15deg); }
+.wood-tag.overtime-tag { background: #f9d7d2; border-color: var(--vermilion); color: var(--vermilion); }
+
+/* 18時農事ニュース速報 ＆ ナビ帯 */
+.broadcast-banner {
+  margin: 7px 10px 0;
+  padding: 7px 11px;
+  background: var(--navy-kan);
+  color: #fff6dc;
+  border-left: 5px solid var(--vermilion);
+  border-radius: 4px;
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-soft);
+}
+.advisor-strip {
+  margin: 7px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.76rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.advisor-row { display: flex; align-items: center; gap: 8px; }
+.forecast-line { color: var(--navy-kan); border-bottom: 1px dotted var(--border-line); padding-bottom: 4px; }
+.advisor-line { color: var(--green-safe); font-weight: 600; }
+
+/* メインレイアウト */
+.main-grid { padding: 0 10px 16px; }
+.card-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: 7px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-soft);
+}
+.box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 2px solid var(--bg-sub);
+  padding-bottom: 7px;
+  margin-bottom: 10px;
+}
+.box-header h2 { margin: 0; font-size: 0.95rem; color: var(--navy-kan); }
+.small-tag, .vote-badge {
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--bg-sub);
+  color: var(--ink-main);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.vote-badge.pass { background: var(--green-bg); color: var(--green-safe); border: 1px solid var(--green-safe); }
+
+/* 議会三派閥バー */
+.faction-bar-track {
+  display: flex;
+  height: 24px;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--border-line);
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: #fff;
+}
+.f-seg-cons, .f-seg-mod, .f-seg-real {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 0 2px;
+  line-height: 1;
+}
+.f-seg-cons { background: #6d5839; }
+.f-seg-mod { background: #c77b22; }
+.f-seg-mod.danger { background: var(--vermilion); }
+.f-seg-real { background: var(--navy-light); }
+
+.faction-legend {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 7px;
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.71rem;
+}
+.f-leg-item { background: var(--bg-washi); padding: 5px 6px; border-radius: 4px; border: 1px solid var(--border-line); }
+.f-leg-item.warn { border-color: var(--vermilion); background: var(--vermilion-bg); }
+
+/* 全国5地域カード */
+.regions-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.region-card {
+  background: var(--bg-washi);
+  border: 1px solid var(--border-line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: "BIZ UDPGothic", sans-serif;
+}
+.region-card.warn { border-color: #d4821c; background: #fff8eb; }
+.region-card.crit { border-color: var(--vermilion); background: var(--vermilion-bg); }
+.reg-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 700; gap: 6px; }
+.reg-sub { font-size: 0.7rem; color: var(--ink-muted); margin-bottom: 5px; }
+.reg-meter { height: 8px; background: #ddd5c3; border-radius: 4px; overflow: hidden; }
+.reg-meter-fill { height: 100%; background: var(--green-safe); transition: width 0.25s ease; }
+.reg-alert { margin-top: 4px; font-size: 0.71rem; color: var(--vermilion); font-weight: 700; }
+
+/* 稟議トレイカード ＆ 発令済ピル帯 */
+.tray-subnote {
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  margin: -4px 0 8px;
+}
+.cat-pill {
+  display: inline-block;
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.cat-pill.edict { background: var(--green-bg); color: var(--green-safe); border: 1px solid #9ec5ab; }
+.cat-pill.project { background: var(--gold-bg); color: var(--gold-ochre); border: 1px solid #d4b87a; }
+.cat-pill.monthly { background: #eef3f8; color: var(--navy-kan); border: 1px solid #b6c8dc; }
+.cat-pill.special { background: var(--vermilion-bg); color: var(--vermilion); border: 1px solid #e0a59e; }
+
+.done-pills-box {
+  margin-top: 10px;
+  padding: 7px 9px;
+  background: var(--bg-washi);
+  border: 1px dashed var(--border-line);
+  border-radius: 5px;
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.73rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+.done-pill {
+  background: var(--green-bg);
+  color: var(--green-safe);
+  border: 1px solid #9ec5ab;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* インライン世界観用語ハイライト ＆ 解説ポップオーバー */
+.term-tip {
+  border-bottom: 1.5px dotted var(--gold-ochre);
+  color: var(--navy-light);
+  font-weight: 600;
+  cursor: help;
+  padding: 0 1px;
+}
+.term-tip:hover, .term-tip:focus {
+  background: var(--gold-bg);
+  outline: none;
+}
+.term-popover {
+  position: fixed;
+  left: 50%;
+  bottom: 74px;
+  transform: translateX(-50%);
+  z-index: 150;
+  background: var(--navy-kan);
+  color: #fdfaf2;
+  border: 1.5px solid var(--gold-ochre);
+  border-radius: 7px;
+  padding: 9px 13px;
+  width: min(92vw, 460px);
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+}
+.term-popover strong { color: #fcd34d; }
+.layer-group { margin-bottom: 11px; }
+.layer-title {
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--gold-ochre);
+  background: var(--gold-bg);
+  padding: 4px 8px;
+  border-left: 3px solid var(--gold-ochre);
+  margin-bottom: 7px;
+  border-radius: 0 4px 4px 0;
+}
+.action-card {
+  background: var(--bg-washi);
+  border: 1px solid var(--border-line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.action-card.compact-done {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: var(--green-bg);
+  border-color: #9ec5ab;
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.77rem;
+  color: var(--green-safe);
+  font-weight: 700;
+}
+.act-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.act-title { font-weight: 700; font-size: 0.89rem; color: var(--navy-kan); }
+.act-cost {
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.7rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-line);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.act-effect { font-family: "BIZ UDPGothic", sans-serif; font-size: 0.74rem; color: #2f4838; font-weight: 600; }
+.act-desc { font-size: 0.76rem; color: var(--ink-muted); }
+.act-btn {
+  align-self: flex-end;
+  background: var(--navy-kan);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 13px;
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+.act-btn:hover:not(:disabled) { background: var(--navy-light); }
+.act-btn:disabled { background: #bfb8a8; color: #f4f1ea; cursor: not-allowed; }
+
+.overtime-btn {
+  background: var(--gold-bg);
+  color: #5c3d0c;
+  border: 1px solid var(--gold-ochre);
+  border-radius: 4px;
+  padding: 4px 9px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.overtime-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.turn-footer { margin-top: 12px; padding-top: 10px; border-top: 2px dashed var(--border-line); display: flex; flex-direction: column; gap: 8px; }
+.bypass-btn {
+  background: var(--vermilion-bg);
+  color: var(--vermilion);
+  border: 1.5px solid var(--vermilion);
+  border-radius: 5px;
+  padding: 8px 10px;
+  font-size: 0.79rem;
+  font-weight: 700;
+}
+.bypass-btn:hover:not(:disabled) { background: var(--vermilion); color: #fff; }
+.next-month-btn {
+  background: linear-gradient(180deg, #275e3e, #1c472e);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 6px rgba(28, 71, 46, 0.25);
+}
+.next-month-btn:hover { filter: brightness(1.08); }
+
+/* Canvas推移チャート ＆ ログ */
+.chart-wrap {
+  background: #fdfaf2;
+  border: 1px solid var(--border-line);
+  border-radius: 6px;
+  padding: 6px 4px 2px;
+  margin-bottom: 9px;
+  text-align: center;
+  overflow: hidden;
+}
+.shipments-box { font-family: "BIZ UDPGothic", sans-serif; font-size: 0.75rem; margin-bottom: 8px; }
+.ship-pill { background: #eef4fa; border: 1px solid #9ab5d1; color: var(--navy-kan); padding: 4px 8px; border-radius: 4px; margin-bottom: 4px; }
+.logs-list { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; font-family: "BIZ UDPGothic", sans-serif; font-size: 0.77rem; }
+.log-item { padding: 5px 8px; background: var(--bg-washi); border-left: 3px solid var(--navy-kan); border-radius: 0 4px 4px 0; }
+.log-item.news { border-left-color: var(--green-safe); background: var(--green-bg); }
+.log-item.warn, .log-item.bypass { border-left-color: var(--vermilion); background: var(--vermilion-bg); }
+.log-item.tea { border-left-color: var(--gold-ochre); background: var(--gold-bg); }
+
+/* モバイル3タブ切替 ＆ 赤通知ドット */
+.tab-panel { display: none; }
+.tab-panel.active-tab { display: block; }
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: var(--navy-kan);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--gold-ochre);
+}
+.bnav-btn { position: relative; background: transparent; color: #cfc6b2; border: none; padding: 11px 4px; font-size: 0.81rem; font-weight: 700; }
+.bnav-btn.active { color: #fff; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 3px 0 var(--vermilion); }
+.nav-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #ff4d4f;
+  border-radius: 50%;
+  margin-left: 4px;
+  vertical-align: top;
+  box-shadow: 0 0 4px #ff4d4f;
+}
+
+@media (min-width: 900px) {
+  body { padding-bottom: 24px; }
+  .bottom-nav { display: none; }
+  .tab-panel { display: block !important; }
+  .main-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 14px; align-items: start; }
+  .regions-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* モーダル ＆ 大型ポップアップ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(18, 24, 31, 0.74);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.modal-card {
+  background: var(--bg-card);
+  border: 2px solid var(--gold-ochre);
+  border-radius: 8px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+.modal-card.large-debate {
+  max-width: 790px;
+  border: 3px double var(--navy-kan);
+  background: linear-gradient(180deg, #fdfaf2, #f4ebd7);
+}
+.modal-card.large-alert {
+  max-width: 760px;
+  border: 3px solid var(--vermilion);
+  background: linear-gradient(180deg, #fffafa, #f8efe6);
+}
+.modal-card h3 { margin: 0 0 8px; color: var(--navy-kan); font-size: 1.1rem; border-bottom: 2px solid var(--border-line); padding-bottom: 6px; }
+.speaker-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.ev-speaker { font-family: "BIZ UDPGothic", sans-serif; font-size: 0.78rem; color: var(--gold-ochre); font-weight: 700; }
+.ev-body { white-space: pre-line; font-size: 0.89rem; margin-bottom: 13px; }
+.choice-list { display: flex; flex-direction: column; gap: 8px; }
+.choice-btn { text-align: left; background: var(--bg-washi); border: 1.5px solid var(--navy-kan); border-radius: 6px; padding: 10px 12px; color: var(--ink-main); }
+.choice-btn:hover { background: #eae0c8; }
+.choice-title { font-weight: 700; font-size: 0.87rem; color: var(--navy-kan); }
+.choice-hint { font-size: 0.74rem; color: var(--green-safe); margin-top: 3px; }
+.tea-box { background: var(--gold-bg); border: 1px solid var(--border-line); border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; }
+.tea-line-avatar { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 10px; font-size: 0.86rem; }
+.tea-line-avatar strong { color: var(--navy-kan); }
+
+/* 折りたたみ用語辞典 ＆ エンディング図鑑 */
+.glossary-details {
+  margin-bottom: 12px;
+  background: var(--bg-washi);
+  border: 1px solid var(--border-line);
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.76rem;
+}
+.glossary-details summary { font-weight: 700; color: var(--navy-kan); cursor: pointer; }
+.standby-details { margin-top: 8px; margin-bottom: 6px; }
+.standby-list { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.standby-item { padding: 3px 0; border-bottom: 1px dotted var(--border-line); line-height: 1.4; }
+.vol-control-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--bg-washi);
+  border: 1px solid var(--border-line);
+  border-radius: 5px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  font-family: "BIZ UDPGothic", sans-serif;
+  font-size: 0.77rem;
+}
+.vol-control-bar input[type="range"] { flex: 1; min-width: 110px; accent-color: var(--navy-kan); cursor: pointer; }
+.catalog-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 8px; font-family: "BIZ UDPGothic", sans-serif; font-size: 0.77rem; }
+@media (min-width: 600px) { .catalog-grid { grid-template-columns: 1fr 1fr; } }
+.catalog-item { padding: 6px 9px; border-radius: 5px; border: 1px solid var(--border-line); background: var(--bg-washi); }
+.catalog-item.unlocked { border-color: var(--green-safe); background: var(--green-bg); }
+
+/* 大評定 ＆ 司法審議会VSステージ */
+.debate-duel-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--navy-kan);
+  color: #f8f4ea;
+  padding: 11px 14px;
+  border-radius: 7px;
+  margin-bottom: 11px;
+  border: 1px solid var(--gold-ochre);
+}
+.duelist { display: flex; align-items: center; gap: 10px; }
+.duelist-right { flex-direction: row-reverse; text-align: right; }
+.duelist-name { font-weight: 700; font-size: 0.91rem; }
+.duelist-sub { font-size: 0.69rem; color: #dfd5be; font-family: "BIZ UDPGothic", sans-serif; }
+.duel-vs { background: var(--vermilion); color: #fff; font-weight: 700; font-size: 0.79rem; padding: 4px 8px; border-radius: 4px; font-family: "BIZ UDPGothic", sans-serif; }
+.debate-gauge-wrap { margin-bottom: 11px; font-family: "BIZ UDPGothic", sans-serif; font-size: 0.77rem; }
+.debate-gauge-bar { position: relative; height: 18px; background: #ddd5c3; border-radius: 4px; overflow: hidden; border: 1px solid #aba18c; margin-top: 4px; }
+.debate-gauge-fill { height: 100%; background: var(--green-safe); transition: width 0.3s ease; }
+.debate-pass-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--vermilion); }
+.kaga-speech-box {
+  background: #fffdf7;
+  border-left: 4px solid #6d5839;
+  border-top: 1px solid var(--border-line);
+  border-right: 1px solid var(--border-line);
+  border-bottom: 1px solid var(--border-line);
+  padding: 10px 12px;
+  border-radius: 0 6px 6px 0;
+  white-space: pre-line;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+.debate-log-item { background: var(--bg-sub); padding: 7px 10px; border-radius: 5px; font-size: 0.79rem; margin-bottom: 8px; font-family: "BIZ UDPGothic", sans-serif; }
+
+/* 表裏AAR対比カード */
+.aar-dual { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 11px 0; }
+@media (min-width: 640px) { .aar-dual { grid-template-columns: 1fr 1fr; } }
+.aar-surface { background: #fffdf7; border: 2px double var(--navy-kan); padding: 10px; border-radius: 5px; font-size: 0.81rem; }
+.aar-back { background: #22262b; color: #f0eadc; border: 1px solid var(--vermilion); padding: 10px; border-radius: 5px; font-family: "BIZ UDPGothic", sans-serif; font-size: 0.77rem; }
+.aar-back ul { margin: 6px 0 0; padding-left: 18px; }
+.epilogue-tea { background: var(--gold-bg); border-left: 4px solid var(--gold-ochre); padding: 10px 12px; border-radius: 4px; font-size: 0.84rem; margin: 11px 0; }
+
+.modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 13px; }
+.primary-btn { background: var(--navy-kan); color: #fff; border: none; border-radius: 5px; padding: 9px 15px; font-weight: 700; font-size: 0.85rem; }
+.danger-btn { background: var(--vermilion); color: #fff; border: none; border-radius: 5px; padding: 9px 15px; font-weight: 700; font-size: 0.85rem; }
+.secondary-btn { background: var(--bg-sub); color: var(--ink-main); border: 1px solid var(--border-line); border-radius: 5px; padding: 9px 13px; font-size: 0.83rem; }
+
+.archive-sec { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-line); font-size: 0.84rem; }
+.archive-sec h4 { margin: 0 0 6px; color: var(--navy-kan); }
+.small-note { font-size: 0.75rem; color: var(--ink-muted); }
+.toast-area { position: fixed; bottom: 74px; right: 14px; z-index: 120; display: flex; flex-direction: column; gap: 6px; max-width: 340px; }
+.toast-msg { background: rgba(27, 45, 66, 0.95); color: #fff; padding: 8px 12px; border-radius: 5px; font-family: "BIZ UDPGothic", sans-serif; font-size: 0.77rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
+.debug-bar { position: fixed; bottom: 0; left: 0; z-index: 50; background: #111; color: #0f0; padding: 4px 8px; font-size: 0.72rem; display: flex; gap: 6px; align-items: center; }

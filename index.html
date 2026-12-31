@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本朝米騒動 ── 太政官・主計寮非常大福帳</title>
+  <meta name="description" content="大見得を切った翌日に作況74の大凶作が発覚！善意と徳が暴走するおこめ券本位制国家の台所を算盤と通達で守り抜く全12ヶ月の経世済民SLG。">
+  <meta name="theme-color" content="#182a44">
+
+  <!-- Open Graph / X (Twitter) Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="本朝米騒動 ── 太政官・主計寮非常大福帳">
+  <meta property="og:title" content="本朝米騒動 ── 太政官・主計寮非常大福帳">
+  <meta property="og:description" content="「路上に飢えた民がいる国のほうが不徳である！」──大見得の翌日に作況74が発覚。善意と徳で暴走するおこめ券本位制の台所を算盤と通達で守り抜く全12ヶ月の経世済民SLG。">
+  <meta property="og:url" content="https://mor826.github.io/daijokan-rice-panic/">
+  <meta property="og:image" content="https://mor826.github.io/daijokan-rice-panic/og-image.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="本朝米騒動 ── 太政官・主計寮非常大福帳">
+  <meta name="twitter:description" content="大見得の翌日に作況74が発覚！善意で暴走する一億四千万人の郷里と堂島相場を算盤ひとつで捌き切る全12ヶ月の経世済民シミュレーション。">
+  <meta name="twitter:image" content="https://mor826.github.io/daijokan-rice-panic/og-image.jpg">
+
+  <!-- インラインSVGファビコン（濃紺冠位×金縁×朱印「米」） -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23182a44'/%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='none' stroke='%23c69c53' stroke-width='3'/%3E%3Crect x='11' y='11' width='42' height='42' rx='4' fill='%23b22a20' fill-opacity='0.22' stroke='%23d84a3a' stroke-width='1.5'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' font-weight='bold' fill='%23f7f2e6' text-anchor='middle'%3E米%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Analytics 4（https公開環境のみ有効・file://直開き時は完全スキップ） -->
+  <script>
+    if (window.location.protocol === 'https:') {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-6JS4NH1HDX');
+      var gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-6JS4NH1HDX';
+      document.head.appendChild(gaScript);
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css?v=20261231v100">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 最上段タイトル＆操作バー -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <span class="seal-mark">太政官</span>
+        <div class="brand-titles">
+          <h1>本朝米騒動</h1>
+          <span id="turnLabel" class="turn-sub">皇紀二六八六年 十月（1/12）</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btnAudio" class="icon-btn" type="button" title="効果音 切替（音量調整は手引/新規内）">🔊</button>
+        <button id="btnBgm" class="icon-btn" type="button" title="政務BGM 切替">🎵</button>
+        <button id="btnArchive" class="text-btn" type="button">📚 史料/図鑑</button>
+        <button id="btnLobby" class="text-btn" type="button">📖 手引/新規</button>
+      </div>
+    </header>
+
+    <!-- 上部固定コンパクト2段HUD -->
+    <section class="hud-bar" aria-label="主計寮主要指標">
+      <div class="hud-metrics">
+        <div class="metric-card" id="hudRiceCard">
+          <div class="m-label">🌾 流通米準備</div>
+          <div class="m-val"><span id="valRice">--</span><small>万石</small></div>
+          <div class="m-sub" id="valBacking">準備率 --%</div>
+        </div>
+        <div class="metric-card" id="hudMarketCard">
+          <div class="m-label">🎫 堂島景況</div>
+          <div class="m-val"><span id="valMarket">--</span></div>
+          <div class="m-sub" id="valMarketSub">適正60〜98</div>
+        </div>
+        <div class="metric-card" id="hudWellCard">
+          <div class="m-label">🏘️ 諸国安寧</div>
+          <div class="m-val"><span id="valWell">--</span></div>
+          <div class="m-sub" id="valWellSub">最低余力</div>
+        </div>
+        <div class="metric-card" id="hudVirtueCard">
+          <div class="m-label">⚖️ 太政官の徳</div>
+          <div class="m-val"><span id="valVirtue">--</span></div>
+          <div class="m-sub" id="valBypassSub">独断 0回</div>
+        </div>
+      </div>
+
+      <div class="hud-aux">
+        <div class="aux-item">📈 作況：<strong id="valCrop">--</strong> <small id="valFiveAux" style="color:var(--ink-muted);">(五穀--)</small></div>
+        <div class="aux-item">📜 公費：<strong id="valFunds">--</strong></div>
+        <div class="aux-item wooden-tags-wrap" id="woodenTagsWrap" title="十七条憲法第八条：定時退庁の出仕名札（行動枠）"></div>
+      </div>
+    </section>
+
+    <!-- 18時国営放送ニュース速報帯 -->
+    <div id="broadcastBanner" class="broadcast-banner hidden"></div>
+
+    <!-- 天文博士の気象予告 ＆ 本草博士の1行ナビ -->
+    <section class="advisor-strip">
+      <div id="forecastBar" class="forecast-line"></div>
+      <div id="advisorBar" class="advisor-line"></div>
+    </section>
+
+    <!-- メイン2カラム（スマホでは3タブ切替） -->
+    <main class="main-grid">
+      <!-- 左カラム：諸国5地域 ＆ 議会三派閥 ＆ 推移グラフ付き大福帳ログ -->
+      <div class="col-left">
+        <section id="panelMap" class="tab-panel" data-tab="map">
+          <div class="card-box">
+            <div class="box-header">
+              <h2>🏛️ 二院議会「五穀準備論争」勢力均衡</h2>
+              <span id="patchVoteBadge" class="vote-badge">採決見込 --%</span>
+            </div>
+            <div id="factionBarArea" class="faction-area"></div>
+          </div>
+
+          <div class="card-box">
+            <div class="box-header">
+              <h2>🗺️ 五京・諸国安寧状況（過少申告に注意）</h2>
+              <span class="small-tag">0決壊で即失脚</span>
+            </div>
+            <div id="regionsGrid" class="regions-grid"></div>
+          </div>
+        </section>
+
+        <section id="panelLedger" class="tab-panel" data-tab="ledger">
+          <div class="card-box">
+            <div class="box-header">
+              <h2>📊 主計寮・非常大福帳（推移と記録）</h2>
+              <span id="medsCounter" class="small-tag">胃薬 1箱</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="trendCanvas" aria-label="十二ヶ月推移グラフ"></canvas>
+            </div>
+            <div id="shipmentsBox" class="shipments-box"></div>
+            <div id="logsList" class="logs-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右カラム：3層決裁カード ＆ 居残り・緊急独断・翌月進行 -->
+      <div class="col-right">
+        <section id="panelDecide" class="tab-panel active-tab" data-tab="decide">
+          <div class="card-box">
+            <div class="box-header">
+              <h2 id="trayHeaderTitle">📋 今月の決裁稟議トレイ</h2>
+              <button id="btnOvertime" class="overtime-btn" type="button">🪵 居残り (+1枠＆入替)</button>
+            </div>
+            <div id="actionsContainer" class="actions-container"></div>
+
+            <div class="turn-footer">
+              <button id="btnBypass" class="bypass-btn" type="button">
+                ⚡ 緊急独断：上納米の困窮地即時直送（中央蔵スルー・AP0）
+              </button>
+              <button id="btnEndMonth" class="next-month-btn" type="button">
+                今月の帳簿を締めて翌月へ進む ▶
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- スマホ専用ボトムナビ（3タブ・赤警告ドット対応） -->
+    <nav class="bottom-nav" aria-label="画面切替タブ">
+      <button class="bnav-btn active" data-target="decide" type="button">📋 決裁・通達</button>
+      <button class="bnav-btn" data-target="map" type="button">
+        🗺️ 諸国・議会<span id="navMapAlert" class="nav-dot hidden" title="要確認の異常あり"></span>
+      </button>
+      <button class="bnav-btn" data-target="ledger" type="button">📊 帳簿・推移</button>
+    </nav>
+
+    <!-- 開発・検証用デバッグバー（?debug=1 または Ctrl+Shift+D） -->
+    <div id="debugBar" class="debug-bar hidden">
+      <span>🔧 検証：</span>
+      <button id="dbgFog" type="button">霧透視切替</button>
+      <button id="dbgRice" type="button">米+20</button>
+      <button id="dbgVirtue" type="button">徳+15</button>
+      <button id="dbgOverheat" type="button">堂島106過熱</button>
+      <button id="dbgReroll" type="button">無償トレイ入替</button>
+      <button id="dbgExport" type="button">JSON出力</button>
+    </div>
+  </div>
+
+  <!-- インライン世界観用語ワンタップ/ホバー解説ポップ -->
+  <div id="termPopover" class="term-popover hidden" role="tooltip"></div>
+
+  <!-- 共通モーダルオーバーレイ -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="主計寮決裁ダイアログ">
+    <div id="modalContent" class="modal-card"></div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toastArea" class="toast-area"></div>
+
+  <script src="js/utils.js?v=20261231v100"></script>
+  <script src="js/config.js?v=20261231v100"></script>
+  <script src="js/online.js?v=20261231v100"></script>
+  <script src="js/audio.js?v=20261231v100"></script>
+  <script src="js/storage.js?v=20261231v100"></script>
+  <script src="js/portraits.js?v=20261231v100"></script>
+  <script src="js/data.js?v=20261231v100"></script>
+  <script src="js/events.js?v=20261231v100"></script>
+  <script src="js/sim.js?v=20261231v100"></script>
+  <script src="js/state.js?v=20261231v100"></script>
+  <script src="js/render.js?v=20261231v100"></script>
+  <script src="js/modals.js?v=20261231v100"></script>
+  <script src="js/ui.js?v=20261231v100"></script>
+  <script src="js/main.js?v=20261231v100"></script>
+</body>
+</html>
